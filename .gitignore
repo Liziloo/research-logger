@@ -158,9 +158,11 @@ __pycache__/
 .Python
 
 # ==========================================
-# Project Runtime State
+# Project Runtime State & Local Vault
 # ==========================================
 session_state.json
+llm_config.json
+vault/
 
 # Turbo Repo
 .turbo

@@ -1,0 +1,30 @@
+{
+  "name": "Research Logger (Sandboxed Dev Container)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "remoteUser": "node",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind,consistency=cached",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Research Logger",
+      "onAutoForward": "openBrowserOnce"
+    }
+  },
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges"
+  ],
+  "postCreateCommand": "npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["saoudrizwan.claude-dev"],
+      "settings": {
+        "files.exclude": {
+          "**/.env": false
+        }
+      }
+    }
+  }
+}

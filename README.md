@@ -14,11 +14,19 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
+## Safe Setup & Agent Sandboxing
+
+See **[SAFE_SETUP.md](./SAFE_SETUP.md)** for full instructions on running safely with Cline and protecting your host machine and Obsidian vault. This repo includes:
+
+- **`.devcontainer/devcontainer.json`** — isolated Node.js 22 Dev Container mounting only this repo (reaches LM Studio on your host via `http://host.docker.internal:1234/v1`).
+- **`.clineignore`** — blocks Cline from reading or modifying `.env`, keys, runtime state, and `vault/`.
+- **`.clinerules`** — workspace guardrails requiring branch isolation, secret protection, and confirmation for risky commands.
+
 ## Environment Configuration (`.env`)
 
 ```ini
 API_SECRET_TOKEN=
-HOST=0.0.0.0
+HOST=127.0.0.1
 PORT=3000
 VAULT_DIR=./vault/PA-Zone
 

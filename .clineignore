@@ -1,0 +1,20 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+
+# Local runtime state & personal research vault
+llm_config.json
+session_state.json
+vault/
+
+# Git internals & build output
+.git/
+node_modules/
+dist/

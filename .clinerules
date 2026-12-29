@@ -1,0 +1,8 @@
+# Workspace Safety Rules
+
+1. **Stay inside this repository.** Do not read, create, modify, or delete files outside the workspace root (including `~`, `../`, or external Obsidian vaults).
+2. **Never access or expose secrets.** Do not read, print, copy, or commit `.env`, API keys, tokens, certificates, `llm_config.json`, or `session_state.json`. Only update `.env.example` with empty placeholder keys.
+3. **Protect research notes.** Do not modify or delete files under `vault/` unless explicitly asked for a specific file.
+4. **Work on a dedicated branch.** Do not push directly to `main` or force-push without explicit approval.
+5. **Confirm before risky shell commands.** Ask the user before running network downloads, package installs beyond the task, recursive deletes (`rm -rf`), `sudo`, or commands referencing parent directories.
+6. **Keep authentication and path checks intact.** Do not remove or weaken Bearer token verification (`server/auth.ts`) or vault path containment (`ensureSafeChildPath` in `server/vault.ts`).

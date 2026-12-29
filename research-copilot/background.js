@@ -15,8 +15,8 @@ let pendingTimers = {};
 
 async function getConfig() {
   return await chrome.storage.sync.get({
-    serverUrl: "http://192.168.5.159:8766",
-    apiToken: "change-this-to-a-secure-random-token",
+    serverUrl: "http://localhost:3000",
+    apiToken: "",
     sessionActive: false,
     sessionTopic: ""
   });
@@ -61,12 +61,13 @@ async function flushOfflineQueue() {
 
   for (const item of queue) {
     try {
-      const resp = await fetch(`${config.serverUrl}/capture`, {
+      const headers = { "Content-Type": "application/json" };
+      if (config.apiToken) {
+        headers["Authorization"] = `Bearer ${config.apiToken}`;
+      }
+      const resp = await fetch(`${config.serverUrl.replace(/\/+$/, "")}/capture`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${config.apiToken}`
-        },
+        headers,
         body: JSON.stringify(item)
       });
       if (!resp.ok) remaining.push(item);
@@ -136,12 +137,14 @@ async function captureTab(tabId) {
       timestamp: new Date().toISOString()
     };
 
-    fetch(`${config.serverUrl}/capture`, {
+    const headers = { "Content-Type": "application/json" };
+    if (config.apiToken) {
+      headers["Authorization"] = `Bearer ${config.apiToken}`;
+    }
+
+    fetch(`${config.serverUrl.replace(/\/+$/, "")}/capture`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${config.apiToken}`
-      },
+      headers,
       body: JSON.stringify(payload)
     }).catch((err) => {
       console.warn("[Copilot] Server unreachable, queued offline:", err);

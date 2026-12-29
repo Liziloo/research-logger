@@ -7,8 +7,8 @@ const saveSettingsBtn = document.getElementById("saveSettingsBtn");
 
 async function init() {
   const config = await chrome.storage.sync.get({
-    serverUrl: "http://192.168.5.159:8766",
-    apiToken: "change-this-to-a-secure-random-token",
+    serverUrl: "http://localhost:3000",
+    apiToken: "",
     sessionActive: false,
     sessionTopic: ""
   });
@@ -42,13 +42,15 @@ toggleBtn.addEventListener("click", async () => {
   const endpoint = nextState ? "/session/start" : "/session/stop";
   const body = nextState ? JSON.stringify({ topic }) : null;
 
+  const headers = { "Content-Type": "application/json" };
+  if (config.apiToken) {
+    headers["Authorization"] = `Bearer ${config.apiToken}`;
+  }
+
   try {
-    const res = await fetch(`${config.serverUrl}${endpoint}`, {
+    const res = await fetch(`${config.serverUrl.replace(/\/+$/, "")}${endpoint}`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${config.apiToken}`
-      },
+      headers,
       body: body
     });
 
@@ -68,10 +70,10 @@ toggleBtn.addEventListener("click", async () => {
 
 saveSettingsBtn.addEventListener("click", async () => {
   await chrome.storage.sync.set({
-    serverUrl: serverUrlInput.value.trim(),
+    serverUrl: serverUrlInput.value.trim().replace(/\/+$/, "") || "http://localhost:3000",
     apiToken: tokenInput.value.trim()
   });
-  alert("Settings saved!");
+  statusText.textContent = "Settings saved.";
 });
 
 init();

@@ -1,0 +1,5 @@
+{
+  "name": "Research Logger",
+  "description": "Self-hosted genealogy and historical research logger supporting LM Studio and OpenRouter with Obsidian atomic notes.",
+  "requestFramePermissions": []
+}
